@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/gift/:path*",
+      "destination": "https://npjzxcuhenbdzxquralv.supabase.co/functions/v1/gift/:path*"
+    },
+    {
       "source": "/api/club/stock/:path*",
       "destination": "https://npjzxcuhenbdzxquralv.supabase.co/functions/v1/stock/:path*"
     },
@@ -37,6 +41,14 @@
     {
       "source": "/club/card",
       "destination": "/member"
+    },
+    {
+      "source": "/staff/gift",
+      "destination": "/staff-gift"
+    },
+    {
+      "source": "/gift/:token",
+      "destination": "/gift"
     }
   ],
   "headers": [
@@ -81,6 +93,19 @@
     },
     {
       "source": "/club/card",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/gift/:path*",
       "headers": [
         {
           "key": "X-Robots-Tag",

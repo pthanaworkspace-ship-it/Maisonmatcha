@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EEE2">
+<title>Gift Voucher · Maison Matcha</title>
+<meta property="og:title" content="A gift for you · Maison Matcha">
+<meta property="og:description" content="Open your gift — From Kyoto to Luang Prabang">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Lao:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2E4A30;--green2:#3D5E3E;--gold:#B8975A;--gold2:#D9C08A;--char:#2A2A28;--cream:#F4EEE2;--paper:#FBF8F1;--seal:#A8402E;--mute:#7A766C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#FBF8F1 0%,var(--cream) 60%,#ECE4D3 100%);color:var(--char);font-family:"EB Garamond","Noto Sans Lao",Georgia,serif;-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden}
+.lo{font-family:"Noto Sans Lao","EB Garamond",sans-serif;font-weight:400}
+.wrap{max-width:440px;margin:0 auto;min-height:100dvh;padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.brand{text-align:center;letter-spacing:.32em;font-size:13px;text-transform:uppercase;color:var(--green)}
+.brand small{display:block;letter-spacing:.18em;font-size:11px;color:var(--mute);margin-top:6px;font-style:italic;text-transform:none}
+
+/* ── stage */
+.stage{position:relative;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:520px}
+.intro{text-align:center;margin-bottom:34px;transition:opacity .6s,transform .6s}
+.intro h1{font-weight:400;font-size:30px;color:var(--green);letter-spacing:.01em}
+.intro p{margin-top:8px;color:var(--mute);font-size:15px}
+.intro .lo{font-size:14px;margin-top:4px}
+
+/* ── gift box */
+.box{position:relative;width:210px;height:200px;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.box:focus-visible{outline:2px solid var(--gold);outline-offset:10px;border-radius:6px}
+.shadow{position:absolute;left:50%;bottom:-18px;width:200px;height:22px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(46,74,48,.28),transparent);transition:opacity .8s}
+.base{position:absolute;left:10px;right:10px;bottom:0;height:140px;background:linear-gradient(160deg,var(--green2),var(--green) 55%,#243B26);border-radius:3px 3px 6px 6px;box-shadow:inset 0 -10px 24px rgba(0,0,0,.18),0 14px 30px -12px rgba(36,59,38,.5);overflow:hidden}
+.base::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,#A88648,var(--gold2) 45%,#A88648)}
+.base::after{content:"MAISON MATCHA";position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:8.5px;letter-spacing:.34em;color:rgba(217,192,138,.75)}
+.inside{position:absolute;left:14px;right:14px;top:60px;height:20px;background:#1B2D1C;border-radius:2px;opacity:0;transition:opacity .3s}
+.lid{position:absolute;left:0;right:0;top:44px;height:42px;transform-origin:20% 100%;z-index:3}
+.lid .top{position:absolute;inset:0;background:linear-gradient(170deg,#4A6D4A,var(--green2) 50%,var(--green));border-radius:4px;box-shadow:0 6px 10px -4px rgba(0,0,0,.35)}
+.lid .top::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:linear-gradient(90deg,#A88648,var(--gold2) 45%,#A88648)}
+.bow{position:absolute;left:50%;top:-38px;width:120px;height:52px;transform:translateX(-50%);transform-origin:50% 100%}
+.bow i{position:absolute;bottom:4px;width:54px;height:40px;border:7px solid var(--gold);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(217,192,138,.18)}
+.bow i:nth-child(1){left:4px;transform:rotate(-18deg)}
+.bow i:nth-child(2){right:4px;transform:rotate(18deg)}
+.bow b{position:absolute;left:50%;bottom:2px;width:20px;height:20px;transform:translateX(-50%);background:radial-gradient(circle at 35% 35%,var(--gold2),#9C7C42);border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.tap{margin-top:46px;text-align:center;color:var(--green);font-size:15px;letter-spacing:.06em;transition:opacity .4s}
+.tap span:first-child{display:inline-block;padding:11px 26px;border:1px solid rgba(46,74,48,.35);border-radius:40px;background:rgba(255,255,255,.4)}
+.tap .lo{display:block;font-size:12px;color:var(--mute);margin-top:8px;letter-spacing:0}
+
+/* opening sequence */
+.opening .box{animation:shake .5s ease-in-out}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1.5deg)}}
+.opened .bow{animation:untie .5s ease-in forwards}
+@keyframes untie{to{transform:translateX(-50%) scale(.2) rotate(40deg);opacity:0}}
+.opened .lid{animation:lidOff 1s cubic-bezier(.5,-.3,.6,1) .35s forwards}
+@keyframes lidOff{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(-10px,-70px) rotate(-14deg)}100%{transform:translate(-190px,-40px) rotate(-62deg);opacity:0}}
+.opened .inside{opacity:1;transition-delay:.5s}
+.opened .glow{opacity:1;transform:translateX(-50%) scale(1.15)}
+.glow{position:absolute;left:50%;top:-40px;width:300px;height:220px;transform:translateX(-50%) scale(.6);background:radial-gradient(closest-side,rgba(233,212,160,.85),rgba(233,212,160,0));opacity:0;transition:opacity .9s .55s,transform 1.4s .55s;pointer-events:none;z-index:1}
+.revealed .box{animation:sink .9s ease-in forwards}
+@keyframes sink{to{transform:translateY(120px) scale(.9);opacity:0}}
+.revealed .shadow,.opening .tap,.revealed .tap,.revealed .intro{opacity:0}
+.dust{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--gold2);pointer-events:none;z-index:20;opacity:0}
+
+/* ── voucher card */
+.card{position:absolute;left:0;right:0;top:50%;margin:0 auto;width:100%;max-width:380px;background:var(--paper);border-radius:14px;padding:30px 26px 24px;box-shadow:0 30px 60px -28px rgba(36,59,38,.45),0 0 0 1px rgba(184,151,90,.35) inset;transform:translateY(-10%) scale(.35);opacity:0;pointer-events:none;z-index:5}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(184,151,90,.45);border-radius:9px;pointer-events:none}
+.revealed .card{animation:rise 1.25s cubic-bezier(.2,.9,.25,1.05) .15s forwards;pointer-events:auto}
+@keyframes rise{0%{transform:translateY(10%) scale(.3);opacity:0}45%{opacity:1}100%{transform:translateY(-50%) scale(1);opacity:1}}
+.card.static{position:relative;top:auto;transform:none;opacity:1;pointer-events:auto;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.c-head{text-align:center}
+.c-head .mm{font-size:12px;letter-spacing:.38em;color:var(--green)}
+.c-head .t{margin-top:10px;font-size:13px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.c-head .t .lo{letter-spacing:0;font-size:12px;text-transform:none;display:block;margin-top:2px}
+.leaf{display:block;margin:14px auto 0;width:34px;height:1px;background:var(--gold)}
+.amount{text-align:center;margin:22px 0 4px;font-size:46px;font-weight:500;color:var(--green);letter-spacing:.01em;line-height:1}
+.amount small{font-size:20px;margin-left:4px;color:var(--gold)}
+.amount-sub{text-align:center;color:var(--mute);font-size:13px}
+.people{display:flex;justify-content:space-between;gap:14px;margin-top:22px;padding-top:16px;border-top:1px dashed rgba(184,151,90,.5)}
+.people div{flex:1;min-width:0}
+.people label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.people span{display:block;font-size:18px;margin-top:3px;overflow-wrap:anywhere}
+.msg{margin-top:16px;font-style:italic;font-size:17px;line-height:1.45;text-align:center;color:#45443F;overflow-wrap:anywhere}
+.meta{display:flex;justify-content:space-between;margin-top:20px;font-size:12px;color:var(--mute);letter-spacing:.04em}
+.meta b{display:block;font-weight:500;color:var(--char);font-size:14px;letter-spacing:.08em;margin-top:2px}
+.how{margin-top:16px;font-size:12.5px;line-height:1.5;color:var(--mute);text-align:center}
+.how .lo{display:block;font-size:12px;margin-top:2px}
+
+/* stamp */
+.seal{position:absolute;right:22px;top:118px;width:132px;height:132px;border-radius:50%;border:3px solid var(--seal);color:var(--seal);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg);opacity:0;pointer-events:none;mix-blend-mode:multiply;z-index:6}
+.seal::before{content:"";position:absolute;inset:5px;border:1px solid var(--seal);border-radius:50%}
+.seal .s1{font-size:16px;letter-spacing:.06em;font-weight:600}
+.seal .s2{font-family:"Noto Sans Lao",sans-serif;font-size:13px;margin-top:1px}
+.seal .s3{font-size:10.5px;letter-spacing:.08em;margin-top:5px}
+.seal.on{opacity:.88}
+.seal.slam{animation:slam .55s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes slam{0%{transform:rotate(-30deg) scale(2.6);opacity:0}60%{opacity:.95}100%{transform:rotate(-14deg) scale(1);opacity:.88}}
+.seal.grey{border-color:#8B877C;color:#8B877C}.seal.grey::before{border-color:#8B877C}
+.card.used .amount,.card.used .people,.card.used .msg{opacity:.55}
+.flash{animation:flash .5s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(168,64,46,.35)}100%{box-shadow:0 0 0 24px rgba(168,64,46,0)}}
+
+/* actions */
+.actions{width:100%;max-width:380px;margin-top:22px;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .6s 1.2s}
+.show .actions{opacity:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:40px;font:inherit;font-size:16px;letter-spacing:.04em;text-decoration:none;cursor:pointer;border:1px solid var(--green);background:var(--green);color:var(--cream)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.small{font-size:14px;padding:11px 16px;border-color:rgba(46,74,48,.35)}
+.btn[disabled]{opacity:.5;cursor:default}
+.foot{text-align:center;margin-top:26px;font-size:12px;color:var(--mute);letter-spacing:.06em}
+.foot a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(46,74,48,.3)}
+
+/* staff sheet */
+.veil{position:fixed;inset:0;background:rgba(42,42,40,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;background:var(--paper);border-radius:18px 18px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1);z-index:31}
+.sheet-open .veil{opacity:1;pointer-events:auto}.sheet-open .sheet{transform:none}
+.sheet h2{font-weight:500;font-size:21px;color:var(--green)}
+.sheet h2 .lo{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.sheet .sum{margin:14px 0 16px;padding:12px 14px;background:var(--cream);border-radius:10px;font-size:15px;display:flex;justify-content:space-between}
+.sheet .sum b{font-weight:600;color:var(--green)}
+.f{margin-bottom:11px}
+.f label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px;letter-spacing:.04em}
+.f input{width:100%;padding:12px 13px;border:1px solid #D8CFBC;border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--char)}
+.f input:focus{outline:none;border-color:var(--gold)}
+.err{min-height:20px;color:var(--seal);font-size:14px;margin:4px 0 8px}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.note{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+.state{text-align:center;padding:60px 10px;color:var(--mute)}
+.state h1{color:var(--green);font-weight:400;font-size:26px;margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header class="brand">Maison Matcha<small>From Kyoto to Luang Prabang</small></header>
+  <main class="stage" id="stage">
+    <div class="state" id="loading"><p>…</p></div>
+  </main>
+  <p class="foot"><a href="https://maisonmatcha.live" id="siteLink">maisonmatcha.live</a> · <a href="https://www.instagram.com/maisonmatcha.official" rel="noopener">@maisonmatcha.official</a></p>
+</div>
+
+<div class="veil" id="veil"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h2 id="sheetTitle">Staff · Redeem voucher<span class="lo">ສຳລັບພະນັກງານ · ຢືນຢັນການໃຊ້ບັດ</span></h2>
+  <div class="sum"><span id="sumCode">—</span><b id="sumAmt">—</b></div>
+  <form id="redeemForm" autocomplete="off">
+    <div class="f"><label for="u">Username · ຊື່ຜູ້ໃຊ້</label><input id="u" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+    <div class="f"><label for="p">Password · ລະຫັດຜ່ານ</label><input id="p" type="password" required></div>
+    <div class="f"><label for="rc">POS receipt no. (optional) · ເລກໃບບິນ</label><input id="rc" inputmode="text" maxlength="40"></div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="row"><button type="button" class="btn ghost" id="cancelBtn">Cancel · ຍົກເລີກ</button><button class="btn" id="goBtn">Stamp · ປະທັບ</button></div>
+    <p class="note">The full value is used in one visit. Your login is not saved on this phone.<br><span class="lo">ໃຊ້ມູນຄ່າທັງໝົດໃນຄັ້ງດຽວ · ບໍ່ບັນທຶກການເຂົ້າສູ່ລະບົບໄວ້ໃນໂທລະສັບນີ້</span></p>
+  </form>
+</section>
+
+<script>
+(() => {
+  const API = '/api/gift';
+  const LOGIN = '/api/club/auth/login';
+  const qs = new URLSearchParams(location.search);
+  const token = (decodeURIComponent((location.pathname.match(/^\/gift\/([^/]+)/) || [])[1] || '') || qs.get('v') || '').trim();
+  const DEMO = qs.get('demo'); // preview only: ?demo=1 (active) · ?demo=used
+  const stage = document.getElementById('stage');
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const kip = (n) => Number(n).toLocaleString('en-US');
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dmy = (d) => { const x = new Date(d.length === 10 ? d + 'T00:00:00+07:00' : d); const l = new Date(x.getTime() + 7 * 3600e3); return `${l.getUTCDate()} ${MONTHS[l.getUTCMonth()]} ${l.getUTCFullYear()}`; };
+  let V = null;
+
+  async function load() {
+    if (DEMO) return { code: 'GIFT-7K3M9Q', amount: 200000, recipient_name: 'Noy', sender_name: 'Phet', message: 'A quiet moment, just for you. Happy birthday.', status: DEMO === 'used' ? 'redeemed' : 'active', expires_on: '2027-03-01', redeemed_at: DEMO === 'used' ? new Date().toISOString() : null };
+    if (!token) throw new Error('ບໍ່ພົບບັດຂອງຂວັນ · Gift voucher not found');
+    const r = await fetch(`${API}/v/${encodeURIComponent(token)}`, { cache: 'no-store' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'ບໍ່ພົບບັດຂອງຂວັນ · Gift voucher not found');
+    return j.voucher;
+  }
+
+  function sealHTML(v) {
+    if (v.status === 'redeemed') return `<div class="s1">REDEEMED</div><div class="s2">ໃຊ້ແລ້ວ</div><div class="s3">${esc(dmy(v.redeemed_at))}</div>`;
+    if (v.status === 'expired') return `<div class="s1">EXPIRED</div><div class="s2">ໝົດອາຍຸ</div><div class="s3">${esc(dmy(v.expires_on))}</div>`;
+    if (v.status === 'void') return `<div class="s1">VOID</div><div class="s2">ຍົກເລີກແລ້ວ</div>`;
+    return '';
+  }
+  function cardHTML(v) {
+    return `
+      <div class="c-head"><div class="mm">MAISON MATCHA</div><div class="t">Gift Voucher<span class="lo">ບັດຂອງຂວັນ</span></div><span class="leaf"></span></div>
+      <div class="amount">${kip(v.amount)}<small>₭</small></div>
+      <div class="amount-sub">LAK · ໃຊ້ໄດ້ທີ່ຮ້ານ Maison Matcha</div>
+      ${v.recipient_name || v.sender_name ? `<div class="people"><div><label>To · ເຖິງ</label><span>${esc(v.recipient_name || '—')}</span></div><div style="text-align:right"><label>From · ຈາກ</label><span>${esc(v.sender_name || '—')}</span></div></div>` : ''}
+      ${v.message ? `<p class="msg">“${esc(v.message)}”</p>` : ''}
+      <div class="meta"><div>Code · ລະຫັດ<b>${esc(v.code)}</b></div><div style="text-align:right">Valid until · ໃຊ້ໄດ້ຮອດ<b>${esc(dmy(v.expires_on))}</b></div></div>
+      ${v.status === 'active' ? `<p class="how">Show this screen at the counter. Use the full value in one visit.<span class="lo">ສະແດງໜ້ານີ້ທີ່ເຄົາເຕີ · ໃຊ້ມູນຄ່າທັງໝົດໃນຄັ້ງດຽວ</span></p>` : ''}
+      <div class="seal ${v.status === 'redeemed' ? '' : 'grey'}" id="seal">${sealHTML(v)}</div>`;
+  }
+  function actionsHTML(v) {
+    return `<div class="actions" id="actions">
+      ${v.status === 'active' ? `<button class="btn" id="redeemBtn">Redeem at counter · ໃຊ້ບັດທີ່ຮ້ານ</button>` : ''}
+      <a class="btn ghost" href="https://maisonmatcha.live">Visit Maison Matcha · ເບິ່ງເມນູ</a>
+    </div>`;
+  }
+
+  function dust(x, y) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < 22; i++) {
+      const d = document.createElement('i'); d.className = 'dust'; document.body.appendChild(d);
+      const a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 130, s = .5 + Math.random();
+      d.style.left = x + 'px'; d.style.top = y + 'px';
+      d.animate([{ transform: 'translate(0,0) scale(1)', opacity: 0 }, { opacity: .95, offset: .2 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r - 60}px) scale(${s})`, opacity: 0 }],
+        { duration: 1300 + Math.random() * 900, delay: Math.random() * 250, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => d.remove();
+    }
+  }
+
+  function showBox(v) {
+    const first = (v.recipient_name ? `For ${esc(v.recipient_name)}` : 'A gift for you');
+    stage.innerHTML = `
+      <div class="intro"><h1>${first}</h1><p>${v.sender_name ? `with warmth, from ${esc(v.sender_name)}` : 'with warmth, from Maison Matcha'}</p><p class="lo">ທ່ານໄດ້ຮັບຂອງຂວັນ</p></div>
+      <div class="box" id="box" role="button" tabindex="0" aria-label="Open your gift">
+        <div class="glow"></div><div class="shadow"></div>
+        <div class="base"></div><div class="inside"></div>
+        <div class="lid"><div class="top"></div><div class="bow"><i></i><i></i><b></b></div></div>
+      </div>
+      <div class="tap"><span>Tap to open</span><span class="lo">ແຕະເພື່ອເປີດ</span></div>
+      <article class="card" id="card">${cardHTML(v)}</article>`;
+    const box = $('box'); let busy = false;
+    const open = () => {
+      if (busy) return; busy = true;
+      stage.classList.add('opening');
+      setTimeout(() => { stage.classList.add('opened'); }, 450);
+      setTimeout(() => { const r = box.getBoundingClientRect(); dust(r.left + r.width / 2, r.top + 40); }, 900);
+      setTimeout(() => { stage.classList.add('revealed'); }, 1500);
+      setTimeout(() => { settle(v); }, 2900);
+    };
+    box.addEventListener('click', open);
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  }
+
+  // after the animation, put the card in normal page flow
+  function settle(v, { slam = false } = {}) {
+    stage.className = 'stage show'; stage.style.justifyContent = 'flex-start'; stage.style.paddingTop = '22px';
+    stage.innerHTML = `<article class="card static ${v.status !== 'active' ? 'used' : ''}" id="card">${cardHTML(v)}</article>${actionsHTML(v)}`;
+    const seal = $('seal');
+    if (v.status !== 'active') { if (slam) { seal.classList.add('slam'); $('card').classList.add('flash'); if (navigator.vibrate) navigator.vibrate(30); } else seal.classList.add('on'); }
+    const rb = $('redeemBtn'); if (rb) rb.addEventListener('click', openSheet);
+    requestAnimationFrame(() => stage.classList.add('show'));
+  }
+
+  // staff redeem
+  const body = document.body;
+  function openSheet() { $('sumCode').textContent = V.code; $('sumAmt').textContent = `${kip(V.amount)} ₭`; $('err').textContent = ''; body.classList.add('sheet-open'); setTimeout(() => $('u').focus(), 300); }
+  function closeSheet() { body.classList.remove('sheet-open'); $('p').value = ''; }
+  $('veil').addEventListener('click', closeSheet); $('cancelBtn').addEventListener('click', closeSheet);
+  $('redeemForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); const btn = $('goBtn'); btn.disabled = true; $('err').textContent = '';
+    try {
+      if (DEMO) { await new Promise((r) => setTimeout(r, 500)); V = { ...V, status: 'redeemed', redeemed_at: new Date().toISOString() }; }
+      else {
+        const lr = await fetch(LOGIN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: $('u').value, password: $('p').value }) });
+        const lj = await lr.json().catch(() => ({})); if (!lr.ok) throw new Error(lj.error || 'Sign-in failed');
+        const rr = await fetch(`${API}/v/${encodeURIComponent(token)}/redeem`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-club-token': lj.token }, body: JSON.stringify({ receipt_ref: $('rc').value }) });
+        const rj = await rr.json().catch(() => ({})); if (!rr.ok) throw new Error(rj.error || 'Could not redeem');
+        V = rj.voucher;
+      }
+      closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => settle(V, { slam: true }), 250);
+    } catch (x) { $('err').textContent = x.message; } finally { btn.disabled = false; }
+  });
+
+  load().then((v) => { V = v; if (v.status === 'active') showBox(v); else settle(v); })
+    .catch((e) => { stage.innerHTML = `<div class="state"><h1>Gift voucher</h1><p>${esc(e.message)}</p><p style="margin-top:22px"><a class="btn ghost" href="https://maisonmatcha.live">maisonmatcha.live</a></p></div>`; });
+})();
+</script>
+</body>
+</html>
