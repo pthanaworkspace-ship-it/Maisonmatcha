@@ -101,7 +101,7 @@
   }
 
   const greet = '<div class="x-greet">Season’s Greetings</div><span class="x-greet-lo">ສຸກສັນວັນຄຣິສມາດ ແລະ ສະບາຍດີປີໃໝ່</span>';
-  const page = document.body.classList.contains('member-page') ? 'member' : location.pathname.startsWith('/gift') ? 'gift' : (document.querySelector('.home-hero') ? 'home' : 'other');
+  const page = document.body.classList.contains('member-page') ? 'member' : location.pathname.startsWith('/gift') ? 'gift' : document.querySelector('.club-hero') ? 'club' : (document.querySelector('.home-hero') ? 'home' : 'other');
   snow();
 
   if (page === 'member') {
@@ -117,7 +117,7 @@
     }
     const extra = document.getElementById('extra');
     if (extra) {
-      const note = `<div class="x-note"><img src="/assets/festive/drink-watercolor.webp" alt="" loading="lazy" width="900" height="900"><div class="x-in">
+      const note = `<div class="x-note"><img src="/assets/festive/shop-stripe.webp" alt="Maison Matcha at Christmas" loading="lazy" width="900" height="1012"><div class="x-in">
         <b>Merry Christmas from Maison Matcha</b><p>A warm cup, a quiet moment — thank you for sharing your rituals with us this year.</p>
         <p class="lo">ຂອບໃຈທີ່ເປັນສ່ວນໜຶ່ງຂອງ Maison Matcha ໃນປີນີ້</p></div></div>`;
       const add = () => { if (!extra.querySelector('.x-note') && extra.children.length) extra.insertAdjacentHTML('afterbegin', note); };
@@ -126,13 +126,16 @@
   } else if (page === 'gift') {
     const wrap = document.querySelector('.wrap'); mountValance('stripe', wrap);
     const brand = document.querySelector('.brand'); if (brand) brand.insertAdjacentHTML('beforebegin', greet);
+  } else if (page === 'club') {
+    mountValance('stripe', document.querySelector('.site-head'));
+    const hero = document.querySelector('.club-hero'); if (hero) hero.insertAdjacentHTML('afterbegin', greet);
   } else if (page === 'home') {
     const head = document.querySelector('.site-head'); mountValance('harlequin', head);
     const hero = document.querySelector('.home-hero');
     if (hero) {
       hero.insertAdjacentHTML('afterbegin', `<div class="x-hgreet">${greet}</div>`);
-      hero.insertAdjacentHTML('afterend', `<section class="wrap"><div class="x-banner"><img src="/assets/festive/shop-burgundy.webp" alt="Maison Matcha at Christmas — Join Matcha Club" loading="lazy" width="900" height="900">
-        <div class="x-in"><b>Christmas at Maison Matcha</b><p>Join Matcha Club at the counter — buy 10 drinks, get 1 free.</p><p class="lo">ສະໝັກ Matcha Club ທີ່ເຄົາເຕີ · ຊື້ຄົບ 10 ຈອກ ຮັບຟຣີ 1 ຈອກ</p><span class="x-tag">FREE MEMBERSHIP · ສະໝັກຟຣີ</span></div></div></section>`);
+      hero.insertAdjacentHTML('afterend', `<section class="wrap"><a class="x-banner" href="/club"><img src="/assets/festive/join-club.webp" alt="Join the Club — register at maisonmatcha.live/club" loading="lazy" width="900" height="1012">
+        <div class="x-in"><b>Join Matcha Club this Christmas</b><p>Free membership — buy 10 drinks, get 1 free.</p><p class="lo">ສະໝັກສະມາຊິກຟຣີ · ຊື້ຄົບ 10 ຈອກ ຮັບຟຣີ 1 ຈອກ</p><span class="x-tag">JOIN NOW · ສະໝັກເລີຍ</span></div></a></section>`);
     }
   }
 })();
