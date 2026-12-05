@@ -1,0 +1,74 @@
+/* Maison Matcha — Christmas season layer (home, member card, gift voucher).
+   Active only when <html> has .xmas (festive.js: 1 Dec – 6 Jan Lao time, or ?xmas=1 to preview, ?xmas=0 to hide). */
+html.xmas{
+  --x-berry:#7A2230; --x-berry-2:#5C1824; --x-gold:#C2A061; --x-gold-2:#E3CC94; --x-sky:#A9C3DD; --x-sky-2:#DCE6F0; --x-snow:#FFFFFF; --x-pine:#1E4F31;
+}
+/* winter watercolour wash */
+html.xmas body{background:
+  radial-gradient(90% 50% at 15% 0%,rgba(169,195,221,.55),transparent 70%),
+  radial-gradient(80% 45% at 90% 8%,rgba(169,195,221,.45),transparent 70%),
+  linear-gradient(180deg,#E3EBF2 0%,#EEF1F0 26%,#F5F2EA 55%,#F3EEE2 100%) fixed !important}
+html.xmas body.member-page::before{opacity:.035}
+.x-snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* ── valance (scalloped pelmet with tassels) */
+.x-valance{position:relative;z-index:21;height:var(--x-vh,74px);pointer-events:none;margin-bottom:calc(-1 * var(--x-overlap,0px))}
+.x-valance svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgba(60,40,30,.12))}
+html.xmas .site-head{top:env(safe-area-inset-top,0px)}
+
+/* ── hanging garland (stars, streamers, beads) */
+.x-garland{position:absolute;left:0;right:0;top:0;height:150px;pointer-events:none;z-index:0;overflow:visible}
+.x-garland svg{width:100%;height:100%;overflow:visible}
+.x-sway{transform-origin:50% 0;animation:xSway 6s ease-in-out infinite}
+.x-sway.b{animation-duration:7.5s;animation-delay:-2s}
+@keyframes xSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
+/* ── greeting line */
+.x-greet{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.12rem;color:var(--x-berry);letter-spacing:.02em}
+.x-greet::before,.x-greet::after{content:"";width:22px;height:1px;background:var(--x-gold)}
+.x-greet-lo{display:block;text-align:center;font-family:'Noto Sans Lao',sans-serif;font-size:.78rem;color:#6B6F63;margin:0 0 8px}
+
+/* ── member card holder: invitation frame, sparkles, berry sprig */
+html.xmas .kc-holder{background:radial-gradient(circle at 50% 0,rgba(227,204,148,.10),transparent 60%),radial-gradient(130% 70% at 50% 10%,#1F5C39 0%,#174A2D 52%,#0F3520 100%)}
+.x-frame{position:absolute;inset:0;pointer-events:none}
+.x-frame svg{width:100%;height:100%;display:block}
+html.xmas .kc-holder > :not(.x-frame):not(.x-sprig){position:relative;z-index:1}
+.x-sprig{position:absolute;right:-6px;top:-4px;width:118px;height:96px;pointer-events:none;z-index:2}
+.x-edition{margin-top:12px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:.98rem;color:var(--x-gold-2);letter-spacing:.06em}
+.x-edition span{display:block;font-family:'Noto Sans Lao',sans-serif;font-style:normal;font-size:.72rem;color:rgba(244,238,223,.75);letter-spacing:0;margin-top:1px}
+html.xmas .kc-hfoot{border-top-color:rgba(227,204,148,.5);color:var(--x-gold-2)}
+html.xmas .kc-ritual::before,html.xmas .kc-ritual::after{background:rgba(227,204,148,.6)}
+html.xmas .kc-card{box-shadow:0 0 0 1px rgba(194,160,97,.45) inset,0 10px 24px rgba(30,45,30,.18),0 2px 6px rgba(30,45,30,.14)}
+html.xmas .kc-dot:last-child:not(.on){border-color:var(--x-gold);border-style:dashed;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z' fill='%23C2A061'/%3E%3C/svg%3E") center/62% no-repeat}
+html.xmas .kc-btn{box-shadow:0 0 0 1px rgba(194,160,97,.55) inset,0 8px 18px rgba(18,40,25,.22)}
+html.xmas .mp-panel{border-color:#E6D9BC}
+
+/* ── seasonal note / banner with artwork */
+.x-note{margin-top:22px;border-radius:18px;overflow:hidden;background:#FFFDF7;border:1px solid #E6D9BC;text-align:center;color:var(--x-pine)}
+.x-note img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.x-note .x-in{padding:14px 18px 18px}
+.x-note b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.2rem;color:var(--x-berry)}
+.x-note p{margin:4px 0 0;font-size:.88rem;color:#6B6F63;line-height:1.5}
+.x-note p.lo{font-family:'Noto Sans Lao',sans-serif;font-size:.84rem}
+
+/* home banner */
+.x-banner{margin:28px auto 6px;max-width:560px;border-radius:20px;overflow:hidden;background:#5C1824;color:#F4EEDF;box-shadow:0 18px 40px -22px rgba(92,24,36,.55)}
+.x-banner img{display:block;width:100%;height:auto}
+.x-banner .x-in{padding:16px 20px 20px;text-align:center}
+.x-banner b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.35rem;color:var(--x-gold-2)}
+.x-banner p{margin:6px 0 0;font-size:.92rem;line-height:1.5;color:rgba(244,238,223,.9)}
+.x-banner .lo{font-family:'Noto Sans Lao',sans-serif}
+.x-banner .x-tag{display:inline-block;margin-top:12px;padding:8px 16px;border:1px solid rgba(227,204,148,.6);border-radius:30px;font-size:.85rem;letter-spacing:.08em;color:var(--x-gold-2)}
+
+/* gift voucher */
+html.xmas .card::before{border-color:rgba(122,34,48,.35)}
+.x-card-stars{position:absolute;inset:0;pointer-events:none}
+html.xmas .wrap{position:relative;z-index:1}
+html.xmas .base{background:linear-gradient(160deg,#3D5E3E,#2E4A30 55%,#243B26)}
+html.xmas .base::before,html.xmas .lid .top::before{background:linear-gradient(90deg,#5C1824,#93303F 45%,#5C1824)!important}
+html.xmas .bow i{border-color:#7A2230;background:rgba(147,48,63,.15)}
+html.xmas .bow b{background:radial-gradient(circle at 35% 35%,#B04556,#5C1824)}
+
+@media (prefers-reduced-motion:reduce){.x-snow{display:none}.x-sway{animation:none}}
+.x-hgreet .x-greet{justify-content:flex-start}.x-hgreet .x-greet::before{display:none}.x-hgreet .x-greet-lo{text-align:left;margin:0}
