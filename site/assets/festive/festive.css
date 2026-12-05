@@ -1,86 +1,66 @@
-/* Maison Matcha — Christmas season layer (home, /club, member card, gift voucher).
-   Active only when <html> has .xmas (festive.js: 1 Dec – 6 Jan Lao time, or ?xmas=1 to preview, ?xmas=0 to hide). */
-html.xmas{--x-red:#9B2335;--x-red-2:#7A1A29;--x-cream:#F6EADB;--x-paper:#FAF4E8;--x-gold:#C39A4E;--x-pink:#EBA7AF;--x-pine:#1F4A30;--x-muted:#6B6457}
-/* warm cream paper */
-html.xmas body{background:
-  radial-gradient(120% 60% at 50% 0%,#FDF9F0 0%,transparent 70%),
-  linear-gradient(180deg,#FAF4E8 0%,#F6EEDF 100%) fixed !important}
-html.xmas body.member-page::before{opacity:.05}
-html.xmas .site-head{background:rgba(250,244,232,.95)!important;border-bottom-color:#E8D6C2!important}
+/* Maison Matcha — Christmas season layer (home, /club, member card, gift voucher), from the Striped Christmas Web Kit.
+   Active only when <html> has .xmas (festive.js: 1 Dec – 6 Jan Lao time, or ?xmas=1 to preview, ?xmas=0 to hide).
+   The kit artwork has an ivory paper background, so the page uses the same ivory (#FAEDDA) for a seamless blend. */
+html.xmas{--mm-ivory:#FAEDDA;--mm-green:#153B24;--mm-red:#962B22;--mm-gold:#A7742D;--mm-muted:#6B6457}
+html.xmas body{background:var(--mm-ivory)!important}
+html.xmas body.member-page::before{opacity:.04}
+html.xmas .site-head{background:rgba(250,237,218,.96)!important;border-bottom-color:#E6D3B8!important}
 
-/* red filigree band + pink bow */
-.x-band{position:relative;z-index:21;height:84px;pointer-events:none;overflow:visible}
-.x-band svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px rgba(122,26,41,.15))}
+/* shared striped header */
+.x-head{position:relative;z-index:21;text-align:center;line-height:0;background:var(--mm-ivory)}
+.x-head img{width:100%;max-width:520px;height:auto}
+/* fine double red frame around the page */
+.x-pageframe{position:fixed;inset:calc(5px + env(safe-area-inset-top,0px)) 5px calc(5px + env(safe-area-inset-bottom,0px));border:3px double rgba(150,43,34,.55);border-radius:14px;pointer-events:none;z-index:40}
 
-/* fine page frame */
-.x-pageframe{position:fixed;inset:calc(6px + env(safe-area-inset-top,0px)) 6px calc(6px + env(safe-area-inset-bottom,0px));border:1px solid rgba(155,35,53,.55);pointer-events:none;z-index:40}
-.x-pageframe::after{content:"";position:absolute;inset:3px;border:.5px solid rgba(155,35,53,.35)}
-.x-pageframe i{position:absolute;width:30px;height:30px}
-.x-pageframe .tl{left:-2px;top:-2px}.x-pageframe .tr{right:-2px;top:-2px}.x-pageframe .br{right:-2px;bottom:-2px}.x-pageframe .bl{left:-2px;bottom:-2px}
-.x-corner{width:100%;height:100%;display:block}
+/* headings + dividers */
+.x-greet{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.7rem;line-height:1.1;color:var(--mm-red)}
+.x-greet::before,.x-greet::after{content:"";width:18px;height:1.5px;background:var(--mm-red)}
+.x-greet-lo{display:block;text-align:center;font-family:'Noto Sans Lao',sans-serif;font-size:.8rem;color:var(--mm-muted);margin:4px 0 2px}
+.x-div{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 6px;max-width:220px}
+.x-div i{flex:1;height:1px;background:var(--mm-red);opacity:.65}
+.x-hgreet{margin-bottom:10px;text-align:center}
+.x-tree{display:block;width:min(78%,300px);height:auto;margin:10px auto 0}
+.x-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* headings, dividers, holly */
-.x-greet{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.7rem;line-height:1.1;color:var(--x-red);letter-spacing:.01em}
-.x-greet::before,.x-greet::after{content:"";width:18px;height:1.5px;background:var(--x-red)}
-.x-greet-lo{display:block;text-align:center;font-family:'Noto Sans Lao',sans-serif;font-size:.8rem;color:var(--x-muted);margin:4px 0 2px}
-.x-holly{display:block;margin:2px auto 0;max-width:100%}
-.x-center{text-align:center;margin:6px 0 2px}
-.x-div{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 4px;max-width:220px}
-.x-div i{flex:1;height:1px;background:var(--x-red);opacity:.7}
-.x-hgreet{margin-bottom:6px}
-.x-hgreet .x-greet{justify-content:flex-start}.x-hgreet .x-greet::before{display:none}.x-hgreet .x-greet-lo{text-align:left}.x-hgreet .x-holly{margin:4px 0 0}
-
-/* member card holder — red ornate */
-html.xmas .kc-holder{background:
-  radial-gradient(circle at 50% 30%,rgba(255,220,200,.10),transparent 60%),
-  radial-gradient(130% 80% at 50% 10%,#A82A3B 0%,#8E1F30 50%,#6E1724 100%)!important;color:var(--x-cream)}
-html.xmas .kc-holder::before{opacity:.22}
-.x-frame{position:absolute;inset:0;pointer-events:none}
-.x-frame svg{width:100%;height:100%;display:block}
-html.xmas .kc-holder > :not(.x-frame){position:relative;z-index:1}
-html.xmas .kc-ritual{width:66%}
-html.xmas .kc-ritual::before,html.xmas .kc-ritual::after{background:rgba(246,234,219,.6)}
-html.xmas .kc-hfoot{border-top-color:rgba(246,234,219,.5);width:80%;margin-left:auto;margin-right:auto;letter-spacing:.14em;font-size:.66rem;white-space:nowrap}
-.x-edition{margin-top:10px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:.78rem;letter-spacing:.22em;color:var(--x-cream);opacity:.9}
-.x-edition span{display:block;font-family:'Noto Sans Lao',sans-serif;font-size:.7rem;letter-spacing:0;opacity:.8;margin-top:1px}
-.x-bowl{display:block;width:132px;height:62px;margin:4px auto 6px}
-html.xmas .kc-card{box-shadow:0 0 0 1px rgba(155,35,53,.35) inset,0 10px 24px rgba(30,45,30,.18),0 2px 6px rgba(30,45,30,.14)}
-html.xmas .kc-dot:last-child:not(.on){border-color:var(--x-gold);border-style:dashed;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z' fill='%23C39A4E'/%3E%3C/svg%3E") center/62% no-repeat}
-html.xmas .mp-panel{border-color:#E8D6C2;background:#FFFCF6}
+/* member card: the striped sleeve is the holder; the live green card still slides out of it */
+html.xmas .kc-holder{background:url(/assets/festive/kit/card-sleeve.webp) center/100% 100% no-repeat!important;box-shadow:0 18px 30px -18px rgba(90,30,20,.45)!important;
+  aspect-ratio:371/424;min-height:0!important;padding:0!important;border-radius:16px}
+html.xmas .kc-holder::before{display:none}
+html.xmas .kc-holder > :not(.x-sr){visibility:hidden}
+html.xmas .kc-card{box-shadow:0 0 0 1px rgba(150,43,34,.3) inset,0 10px 24px rgba(30,45,30,.18),0 2px 6px rgba(30,45,30,.14)}
+html.xmas .kc-dot:last-child:not(.on){border-color:var(--mm-gold);border-style:dashed;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z' fill='%23A7742D'/%3E%3C/svg%3E") center/62% no-repeat}
+html.xmas .mp-panel{border-color:#E6D3B8;background:#FFF8EC}
 
 /* note + banner with artwork */
-.x-note{margin-top:22px;border-radius:16px;overflow:hidden;background:#FFFCF6;border:1px solid #E8D6C2;text-align:center;color:var(--x-pine)}
+.x-note,.x-banner{border-radius:16px;overflow:hidden;background:#FFF8EC;border:1px solid #E6D3B8;text-align:center;color:var(--mm-green)}
+.x-note{margin-top:22px}
 .x-note > .x-div{margin:12px auto 10px}
-.x-note img{display:block;width:100%;height:auto}
-.x-note .x-in{padding:8px 18px 18px}
-.x-note b,.x-banner b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.35rem;color:var(--x-red)}
-.x-note p,.x-banner p{margin:4px 0 0;font-size:.88rem;color:var(--x-muted);line-height:1.5}
+.x-note img,.x-banner img{display:block;width:100%;height:auto}
+.x-note .x-in{padding:10px 18px 18px}
+.x-note b,.x-banner b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.35rem;color:var(--mm-red)}
+.x-note p,.x-banner p{margin:4px 0 0;font-size:.88rem;color:var(--mm-muted);line-height:1.5}
 .x-note p.lo,.x-banner .lo{font-family:'Noto Sans Lao',sans-serif}
-.x-banner{display:block;text-decoration:none;margin:28px auto 6px;max-width:560px;border-radius:16px;overflow:hidden;background:#FFFCF6;border:1px solid #E8D6C2;box-shadow:0 18px 40px -26px rgba(122,26,41,.5)}
-.x-banner img{display:block;width:100%;height:auto}
-.x-banner .x-in{padding:4px 20px 20px;text-align:center}
-.x-banner .x-tag{display:inline-block;margin-top:14px;padding:11px 24px;border-radius:30px;font-size:.95rem;background:var(--x-pine);color:#F6EADB}
+.x-banner{display:block;text-decoration:none;margin:28px auto 6px;max-width:560px;box-shadow:0 18px 40px -26px rgba(150,43,34,.45)}
+.x-banner .x-in{padding:4px 20px 20px}
+.x-banner .x-tag{display:inline-block;margin-top:14px;padding:11px 24px;border-radius:30px;font-size:.95rem;background:var(--mm-green);color:#FAEDDA}
 
-/* gift page */
+/* gift page: kit gift box (lid + box images keep the opening animation) */
+html.xmas .box{width:240px;height:240px}
+html.xmas .base{left:0;right:0;height:148px;background:none!important;box-shadow:none!important;border-radius:0;overflow:visible}
+html.xmas .base::before,html.xmas .base::after,html.xmas .lid .top,html.xmas .bow,html.xmas .inside,html.xmas .glow{display:none!important}
+html.xmas .lid{top:0;height:95px;left:0;right:0}
+.x-lid,.x-base{display:block;width:100%;height:auto;pointer-events:none}
+html.xmas .x-base{position:absolute;left:0;bottom:0}
+html.xmas .shadow{bottom:-6px}
+html.xmas .tap span:first-child{background:var(--mm-green);color:#FAEDDA;border-color:var(--mm-green)}
+html.xmas .intro h1{font-style:italic}
+/* gift voucher: double red border + ribbon strip */
+html.xmas .card{background:var(--mm-ivory);border:5px double var(--mm-red);border-radius:14px;box-shadow:0 30px 60px -28px rgba(150,43,34,.35);padding-top:14px}
 html.xmas .card::before{display:none}
-html.xmas .card{padding-bottom:36px;background:#FBF6EC;box-shadow:0 30px 60px -28px rgba(122,26,41,.35)}
-.x-vframe{position:absolute;inset:0;pointer-events:none;z-index:0}
-.x-vframe svg{width:100%;height:100%;display:block}
-html.xmas .card > :not(.x-vframe):not(.seal){position:relative;z-index:1}
-html.xmas .c-head .t{color:var(--x-red)}
-html.xmas .leaf{background:var(--x-red)}
-html.xmas .amount small{color:var(--x-red)}
-html.xmas .people{border-top-color:rgba(155,35,53,.35)}
-html.xmas .intro h1{display:flex;align-items:center;justify-content:center;gap:6px;font-style:italic}
-.x-side{width:40px;height:34px;flex:none}
-html.xmas .base{background:linear-gradient(160deg,#2F5A3C,#234A30 55%,#1A3A25)}
-html.xmas .base::before,html.xmas .lid .top::before{background:linear-gradient(90deg,#7A1A29,#A82A3B 45%,#7A1A29)!important}
-html.xmas .lid .top{background:linear-gradient(170deg,#3A6A48,#2F5A3C 50%,#234A30)}
-html.xmas .base::after{color:rgba(195,154,78,.9)}
-.x-boxline{position:absolute;inset:16px 14px 28px;border:1px solid rgba(195,154,78,.55)}
-.x-boxstars{position:absolute;inset:0;width:100%;height:100%}
-html.xmas .bow i{border-color:var(--x-pink);background:rgba(235,167,175,.25)}
-html.xmas .bow b{background:radial-gradient(circle at 35% 35%,#F6C9CF,#C9727F)}
-html.xmas .tap span:first-child{background:var(--x-pine);color:#F6EADB;border-color:var(--x-pine)}
-@media (prefers-reduced-motion:reduce){.x-band svg{filter:none}}
+.x-ribbon{display:block;width:min(100%,300px);height:auto;margin:0 auto 8px}
+html.xmas .c-head .t{color:var(--mm-red)}
+html.xmas .leaf{background:var(--mm-red)}
+html.xmas .amount{color:var(--mm-green)}
+html.xmas .amount small{color:var(--mm-red)}
+html.xmas .people{border-top-color:rgba(150,43,34,.35)}
